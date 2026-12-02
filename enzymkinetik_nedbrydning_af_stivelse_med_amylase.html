@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bioteknologi (stx) – Basal Enzymkinetik: Amylase &amp; Stivelse</title>
+  <style>
+    :root {
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --border: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --primary: #0284c7;
+      --primary-hover: #0369a1;
+      --accent-amber: #b45309;
+      --accent-emerald: #059669;
+      --accent-red: #dc2626;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #ffffff;
+      padding: 1.1rem 1.5rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .header-title h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .header-title p {
+      margin: 0.15rem 0 0;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
+
+    .badge-gdpr {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      color: #a7f3d0;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+    }
+
+    main {
+      max-width: 1280px;
+      margin: 1.25rem auto;
+      padding: 0 1rem 2rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    @media (min-width: 980px) {
+      main {
+        grid-template-columns: 350px 1fr 310px;
+        align-items: start;
+      }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card h2 {
+      margin: 0 0 0.85rem;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 0.55rem;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* Controls styling */
+    .control-group {
+      margin-bottom: 1.15rem;
+      padding: 0.85rem;
+      background: var(--bg-subtle);
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+    }
+
+    .control-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .control-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.45rem;
+      gap: 0.5rem;
+    }
+
+    .control-label {
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .control-value {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--primary);
+      background: #e0f2fe;
+      padding: 0.15rem 0.5rem;
+      border-radius: 6px;
+    }
+
+    .control-value.amber {
+      color: #92400e;
+      background: #fef3c7;
+    }
+
+    .control-value.red {
+      color: #991b1b;
+      background: #fee2e2;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      cursor: pointer;
+      accent-color: var(--primary);
+      height: 6px;
+      margin: 0.4rem 0;
+    }
+
+    .range-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      width: 100%;
+      padding: 0.65rem 0.95rem;
+      border: none;
+      border-radius: 9px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.08s ease, background-color 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-amber {
+      background: #b45309;
+      color: #ffffff;
+    }
+
+    .btn-amber:hover:not(:disabled) {
+      background: #92400e;
+    }
+
+    .btn-emerald {
+      background: var(--accent-emerald);
+      color: #ffffff;
+    }
+
+    .btn-emerald:hover:not(:disabled) {
+      background: #047857;
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background: #f1f5f9;
+    }
+
+    .btn-danger-outline {
+      background: #ffffff;
+      color: var(--accent-red);
+      border: 1px solid #fecaca;
+    }
+
+    .btn-danger-outline:hover:not(:disabled) {
+      background: #fef2f2;
+    }
+
+    .status-pill {
+      display: inline-block;
+      margin-top: 0.45rem;
+      font-size: 0.8rem;
+      padding: 0.25rem 0.55rem;
+      border-radius: 6px;
+      background: #e2e8f0;
+      color: #334155;
+      font-weight: 500;
+    }
+
+    .status-pill.active {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fde68a;
+    }
+
+    .status-pill.enzyme-added {
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #bbf7d0;
+    }
+
+    .status-pill.denatured {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+
+    /* Center Lab Stage */
+    .lab-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .stopwatch-bar {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      margin-bottom: 0.9rem;
+    }
+
+    .timer-display {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .timer-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #94a3b8;
+    }
+
+    .timer-digits {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: #38bdf8;
+      line-height: 1.1;
+    }
+
+    .timer-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .timer-controls .btn {
+      width: auto;
+      padding: 0.5rem 0.85rem;
+      font-size: 0.86rem;
+    }
+
+    .speed-selector {
+      display: inline-flex;
+      background: #1e293b;
+      border-radius: 8px;
+      padding: 2px;
+      border: 1px solid #334155;
+    }
+
+    .speed-btn {
+      background: transparent;
+      color: #cbd5e1;
+      border: none;
+      padding: 0.35rem 0.55rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .speed-btn.active {
+      background: #0284c7;
+      color: #ffffff;
+    }
+
+    .stage-wrapper {
+      width: 100%;
+      background: radial-gradient(circle at 50% 35%, #ffffff 0%, #f1f5f9 100%);
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 0.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    svg#labSvg {
+      width: 100%;
+      height: auto;
+      max-height: 440px;
+      display: block;
+      user-select: none;
+    }
+
+    .interactive-svg-btn {
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .interactive-svg-btn:hover {
+      filter: brightness(1.04);
+    }
+
+    .lab-caption {
+      margin-top: 0.65rem;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* Reference Color Scale */
+    .color-scale-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .color-swatch-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.55rem 0.65rem;
+      border-radius: 9px;
+      border: 1px solid #e2e8f0;
+      background: var(--bg-subtle);
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+
+    .color-swatch-item.matched {
+      border-color: var(--primary);
+      background: #f0f9ff;
+      box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.15);
+    }
+
+    .swatch-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid #94a3b8;
+      flex-shrink: 0;
+    }
+
+    .swatch-info {
+      flex: 1;
+      font-size: 0.84rem;
+    }
+
+    .swatch-title {
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .swatch-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .no-iodine-notice {
+      padding: 0.75rem;
+      border-radius: 9px;
+      background: #f8fafc;
+      border: 1px dashed #94a3b8;
+      font-size: 0.83rem;
+      color: #475569;
+      margin-bottom: 0.75rem;
+    }
+
+    /* Teacher / Debug Panel */
+    .teacher-toggle-box {
+      margin-top: 1rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .teacher-data {
+      margin-top: 0.75rem;
+      padding: 0.75rem;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      display: none;
+    }
+
+    .teacher-data.visible {
+      display: block;
+    }
+
+    .teacher-data p {
+      margin: 0.3rem 0;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 0.35rem;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: #b45309;
+      width: 100%;
+      transition: width 0.1s linear;
+    }
+
+    /* Guide section below */
+    .guide-section {
+      max-width: 1280px;
+      margin: 0 auto 2rem;
+      padding: 0 1rem;
+    }
+
+    .guide-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    @media (min-width: 768px) {
+      .guide-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .guide-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 0.95rem;
+      font-size: 0.86rem;
+    }
+
+    .guide-box h3 {
+      margin: 0 0 0.4rem;
+      font-size: 0.94rem;
+      color: var(--primary-hover);
+    }
+
+    .guide-box p, .guide-box ul {
+      margin: 0;
+      color: var(--text-muted);
+      padding-left: 1.1rem;
+    }
+
+    .guide-box p {
+      padding-left: 0;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.25rem 1rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      border-top: 1px solid #e2e8f0;
+      background: #ffffff;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="header-title">
+        <h1>Bioteknologi (stx) – Basal Enzymkinetik</h1>
+        <p>Nedbrydning af stivelse (1 %) katalyseret af enzymet amylase</p>
+      </div>
+      <div class="badge-gdpr" title="Denne simulering kører 100% lokalt i browseren uden cookies eller dataindsamling">
+        <span>🔒</span> 100 % lokal &amp; GDPR-sikker (ingen sporing eller login)
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- VENSTRE KOLONNE: FORSØGSINDSTILLINGER -->
+    <section class="card" aria-label="Forsøgsindstillinger">
+      <h2><span class="step-num">1</span> Indstil forsøgsparametre</h2>
+
+      <!-- 1. Iod-iod-kalium -->
+      <div class="control-group">
+        <div class="control-label-row">
+          <span class="control-label">1. Indikator: Iod-iod-kalium</span>
+          <span id="iodineBadge" class="control-value amber">Ikke tilsat</span>
+        </div>
+        <p style="margin: 0 0 0.6rem; font-size: 0.82rem; color: var(--text-muted);">
+          Farver stivelse mørkebrun. Uden indikator forbliver væsken lys grålig og gennemsigtig.
+        </p>
+        <button id="btnAddIodine" class="btn btn-amber" type="button">
+          💧 Tilsæt iod-iod-kalium (drypflaske)
+        </button>
+        <div id="iodineStatusText" class="status-pill">Opløsning: Lys grålig, gennemsigtig</div>
+      </div>
+
+      <!-- 2. Temperatur -->
+      <div class="control-group">
+        <div class="control-label-row">
+          <label class="control-label" for="tempSlider">2. Varmeplade (temperatur)</label>
+          <span id="tempDisplay" class="control-value">25 °C</span>
+        </div>
+        <input type="range" id="tempSlider" min="10" max="100" step="5" value="25" />
+        <div class="range-ticks">
+          <span>10 °C</span>
+          <span>45 °C</span>
+          <span>75 °C</span>
+          <span>100 °C</span>
+        </div>
+        <div id="tempWarningText" class="status-pill" style="margin-top: 0.55rem;">
+          Magnetomrøring aktiv · Spring på 5 °C
+        </div>
+      </div>
+
+      <!-- 3. Mikropipette med amylase -->
+      <div class="control-group">
+        <div class="control-label-row">
+          <label class="control-label" for="enzymeSlider">3. Mikropipette: Amylase (enzym)</label>
+          <span id="enzymeVolDisplay" class="control-value">50 µl</span>
+        </div>
+        <input type="range" id="enzymeSlider" min="10" max="100" step="10" value="50" />
+        <div class="range-ticks">
+          <span>10 µl</span>
+          <span>40 µl</span>
+          <span>70 µl</span>
+          <span>100 µl</span>
+        </div>
+        <button id="btnAddEnzyme" class="btn btn-primary" type="button" style="margin-top: 0.65rem;">
+          🧪 Tilsæt 50 µl amylase med mikropipette
+        </button>
+        <div id="enzymeStatusText" class="status-pill">Ingen enzym tilsat kolben endnu</div>
+      </div>
+    </section>
+
+    <!-- MIDTERSTE KOLONNE: VISUEL OPSTILLING & STOPUR -->
+    <section class="card lab-card" aria-label="Laboratorieopstilling">
+      <div class="stopwatch-bar">
+        <div class="timer-display">
+          <span class="timer-label">Forsøgstid (stopur)</span>
+          <span id="timerDigits" class="timer-digits">00:00.0</span>
+        </div>
+
+        <div class="timer-controls">
+          <div class="speed-selector" role="group" aria-label="Afspilningshastighed">
+            <button type="button" class="speed-btn active" data-speed="1">1×</button>
+            <button type="button" class="speed-btn" data-speed="2">2×</button>
+            <button type="button" class="speed-btn" data-speed="5">5×</button>
+          </div>
+          <button id="btnStartPause" type="button" class="btn btn-emerald">▶ Start</button>
+          <button id="btnReset" type="button" class="btn btn-danger-outline">↺ Nulstil</button>
+        </div>
+      </div>
+
+      <div class="stage-wrapper">
+        <svg id="labSvg" viewBox="0 0 620 440" role="img" aria-label="Konisk kolbe med 1% stivelsesopløsning på varmeplade med magnetomrører, drypflaske med iod-iod-kalium og mikropipette med amylase">
+          <defs>
+            <!-- Glas-gradient til kolbe -->
+            <linearGradient id="glassShine" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55" />
+              <stop offset="22%" stop-color="#ffffff" stop-opacity="0.1" />
+              <stop offset="80%" stop-color="#94a3b8" stop-opacity="0.08" />
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0.4" />
+            </linearGradient>
+
+            <!-- Varmeplade gradient -->
+            <linearGradient id="plateBody" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#475569" />
+              <stop offset="100%" stop-color="#1e293b" />
+            </linearGradient>
+
+            <!-- Clip-path til væsken inde i den koniske kolbe -->
+            <clipPath id="flaskLiquidClip">
+              <path d="M 273 190 L 347 190 L 402 318 Q 408 332 392 334 L 228 334 Q 212 332 218 318 Z" />
+            </clipPath>
+          </defs>
+
+          <!-- Bordplade -->
+          <rect x="20" y="405" width="580" height="14" rx="7" fill="#cbd5e1" />
+
+          <!-- ==================== DRYPFLASKE (IOD-IOD-KALIUM) ==================== -->
+          <g id="dropperBottleGroup" class="interactive-svg-btn" transform="translate(55, 65)">
+            <title>Klik for at dryppe iod-iod-kalium i kolben</title>
+            <!-- Skygge -->
+            <ellipse cx="48" cy="185" rx="34" ry="6" fill="rgba(15,23,42,0.12)" />
+            <!-- Brun glasflaske -->
+            <rect x="20" y="75" width="56" height="108" rx="12" fill="#78350f" stroke="#451a03" stroke-width="2" />
+            <rect x="26" y="82" width="10" height="92" rx="5" fill="#b45309" opacity="0.45" />
+            <!-- Etiket -->
+            <rect x="23" y="102" width="50" height="54" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.2" />
+            <text x="48" y="121" text-anchor="middle" font-size="10.5" font-weight="700" fill="#78350f">I₂ / KI</text>
+            <text x="48" y="135" text-anchor="middle" font-size="8.5" fill="#92400e">Iod-iod-</text>
+            <text x="48" y="146" text-anchor="middle" font-size="8.5" fill="#92400e">kalium</text>
+            <!-- Flaskehals & Pipettelåg -->
+            <rect x="36" y="58" width="24" height="18" rx="3" fill="#451a03" />
+            <rect x="33" y="45" width="30" height="15" rx="4" fill="#1e293b" />
+            <!-- Gummibold -->
+            <path d="M 38 45 C 38 18, 58 18, 58 45 Z" fill="#b91c1c" stroke="#7f1d1d" stroke-width="1.5" />
+            <!-- Label under flasken -->
+            <text x="48" y="205" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">Drypflaske</text>
+            <text x="48" y="218" text-anchor="middle" font-size="9.5" fill="#64748b">(Klik for dråber)</text>
+          </g>
+
+          <!-- Animerede iod-dråber -->
+          <g id="iodineDropsLayer" opacity="0">
+            <path d="M 305 110 C 305 110, 299 120, 299 124 A 6 6 0 1 0 311 124 C 311 120, 305 110, 305 110 Z" fill="#78350f" />
+            <path d="M 316 135 C 316 135, 311 144, 311 147 A 5 5 0 1 0 321 147 C 321 144, 316 135, 316 135 Z" fill="#92400e" />
+          </g>
+
+          <!-- ==================== MIKROPIPETTE (AMYLASE) ==================== -->
+          <g id="pipetteGroup" class="interactive-svg-btn" transform="translate(465, 35)">
+            <title>Klik for at tilsætte den valgte mængde amylase</title>
+            <!-- Stempelknap -->
+            <rect x="38" y="6" width="24" height="10" rx="3" fill="#0284c7" />
+            <rect x="45" y="16" width="10" height="22" fill="#94a3b8" />
+            <!-- Håndtag -->
+            <rect x="34" y="38" width="32" height="105" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="2" />
+            <rect x="34" y="52" width="32" height="16" fill="#0284c7" />
+            <!-- Volumen-display på pipetten -->
+            <rect x="40" y="76" width="20" height="34" rx="3" fill="#0f172a" />
+            <text id="svgPipetteVol" x="50" y="96" text-anchor="middle" font-family="monospace" font-size="9.5" font-weight="700" fill="#38bdf8">50</text>
+            <text x="50" y="106" text-anchor="middle" font-size="7" fill="#94a3b8">µl</text>
+            <!-- Skaft -->
+            <polygon points="41,143 59,143 55,205 45,205" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5" />
+            <!-- Pipettespids (gul/blå) -->
+            <polygon points="45,205 55,205 51.5,252 48.5,252" fill="#fde047" stroke="#ca8a04" stroke-width="1.2" />
+            <!-- Væske i spidsen -->
+            <polygon points="46.5,222 53.5,222 51.5,251 48.5,251" fill="#38bdf8" opacity="0.75" />
+            <!-- Label -->
+            <text x="50" y="272" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">Mikropipette</text>
+            <text x="50" y="285" text-anchor="middle" font-size="9.5" fill="#0284c7" font-weight="600">Amylase (enzym)</text>
+          </g>
+
+          <!-- ==================== VARMEPLADE MED MAGNETOMRØRER ==================== -->
+          <g id="hotplateGroup">
+            <!-- Varmeplade-top (keramisk plade) -->
+            <rect x="195" y="334" width="230" height="10" rx="4" fill="#cbd5e1" stroke="#64748b" stroke-width="1.5" />
+            <!-- Varme-glød indikator under kolben -->
+            <rect id="heatGlowRect" x="215" y="335" width="190" height="6" rx="3" fill="#ef4444" opacity="0.15" />
+
+            <!-- Hovedkabinet -->
+            <rect x="180" y="344" width="260" height="61" rx="10" fill="url(#plateBody)" stroke="#0f172a" stroke-width="2" />
+
+            <!-- Digitalt temperatur-display på varmepladen -->
+            <rect x="200" y="357" width="84" height="34" rx="6" fill="#090d16" stroke="#334155" stroke-width="1.5" />
+            <text id="svgPlateTemp" x="242" y="379" text-anchor="middle" font-family="monospace" font-size="15" font-weight="700" fill="#f97316">25 °C</text>
+
+            <!-- Status-LED'er -->
+            <circle cx="305" cy="367" r="4.5" fill="#22c55e" />
+            <text x="315" y="370" font-size="8.5" fill="#cbd5e1">OMRØRING</text>
+            <circle id="heatLed" cx="305" cy="383" r="4.5" fill="#f97316" />
+            <text x="315" y="386" font-size="8.5" fill="#cbd5e1">VARME</text>
+
+            <!-- Drejeknapper -->
+            <g transform="translate(382, 374)">
+              <circle cx="0" cy="0" r="14" fill="#334155" stroke="#94a3b8" stroke-width="1.5" />
+              <line id="tempKnobLine" x1="0" y1="0" x2="-8" y2="-8" stroke="#f97316" stroke-width="2.5" stroke-linecap="round" />
+            </g>
+            <g transform="translate(416, 374)">
+              <circle cx="0" cy="0" r="12" fill="#334155" stroke="#94a3b8" stroke-width="1.5" />
+              <line x1="0" y1="0" x2="7" y2="-6" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" />
+            </g>
+          </g>
+
+          <!-- ==================== KONISK KOLBE (ERLENMEYERKOLBE) ==================== -->
+          <g id="flaskGroup">
+            <!-- Væske inde i kolben (clipped til kolbens indre) -->
+            <g clip-path="url(#flaskLiquidClip)">
+              <!-- Væskefylde (y-position styres efter væskeniveau, her 1% stivelsesopløsning) -->
+              <rect id="flaskLiquidRect" x="200" y="232" width="220" height="110" fill="rgba(203, 213, 225, 0.42)" />
+              <!-- Overflade-menisk / bølge ved omrøring -->
+              <ellipse id="liquidSurface" cx="310" cy="232" rx="64" ry="5" fill="rgba(255, 255, 255, 0.35)" />
+
+              <!-- Subtile omrøringshvirvler i væsken -->
+              <ellipse id="vortexRing1" cx="310" cy="275" rx="28" ry="6" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" />
+              <ellipse id="vortexRing2" cx="310" cy="300" rx="44" ry="8" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1.5" />
+
+              <!-- Roterende magnetpind i bunden af kolben -->
+              <g transform="translate(310, 326)">
+                <rect id="stirBar" x="-22" y="-4" width="44" height="8" rx="4" fill="#ffffff" stroke="#64748b" stroke-width="1.2" />
+              </g>
+            </g>
+
+            <!-- Kolbens glasvægge -->
+            <path d="M 284 115 L 284 185 L 216 318 Q 209 334 227 334 L 393 334 Q 411 334 404 318 L 336 185 L 336 115"
+                  fill="url(#glassShine)" stroke="#475569" stroke-width="2.6" stroke-linejoin="round" />
+
+            <!-- Kolbens munding (krave) -->
+            <rect x="279" y="109" width="62" height="8" rx="4" fill="#e2e8f0" stroke="#475569" stroke-width="2" />
+
+            <!-- Volumenmærker på kolben -->
+            <line x1="255" y1="285" x2="270" y2="285" stroke="#64748b" stroke-width="1.5" />
+            <text x="275" y="288" font-size="9" fill="#475569" font-family="monospace">100 mL</text>
+            <line x1="268" y1="245" x2="281" y2="245" stroke="#64748b" stroke-width="1.5" />
+            <text x="285" y="248" font-size="9" fill="#475569" font-family="monospace">200 mL</text>
+
+            <!-- Etiket på kolben -->
+            <rect x="274" y="198" width="72" height="24" rx="4" fill="rgba(255,255,255,0.85)" stroke="#94a3b8" stroke-width="1" />
+            <text x="310" y="213" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e293b">1 % Stivelse</text>
+          </g>
+
+          <!-- Damp-linjer ved høje temperaturer (>= 65 °C) -->
+          <g id="steamGroup" opacity="0" stroke="#94a3b8" stroke-width="2" fill="none" stroke-linecap="round">
+            <path d="M 300 98 Q 293 84 302 70 Q 310 56 301 42" />
+            <path d="M 318 102 Q 325 88 316 74 Q 308 60 317 46" />
+          </g>
+        </svg>
+      </div>
+
+      <p class="lab-caption">
+        Tip: Klik direkte på <strong>drypflasken</strong> eller <strong>mikropipetten</strong> i figuren – eller brug knapperne til venstre.
+      </p>
+    </section>
+
+    <!-- HØJRE KOLONNE: FARVESKALA & LÆRERVISNING -->
+    <aside class="card" aria-label="Farveskala til aflæsning">
+      <h2><span class="step-num">2</span> Farveskala (aflæsning)</h2>
+
+      <div id="noIodineHint" class="no-iodine-notice">
+        <strong>Bemærk:</strong> Du har endnu ikke tilsat <em>iod-iod-kalium</em>. Farven i kolben er derfor lys grålig og gennemsigtig, så nedbrydningen kan ikke aflæses visuelt.
+      </div>
+
+      <div class="color-scale-list" id="colorScaleList">
+        <!-- 100% -->
+        <div class="color-swatch-item" data-level="100">
+          <div class="swatch-circle" style="background-color: rgb(38, 18, 5);"></div>
+          <div class="swatch-info">
+            <div class="swatch-title">100 % farveintensitet</div>
+            <div class="swatch-sub">1,00 % stivelse · Meget mørkebrun</div>
+          </div>
+        </div>
+        <!-- 75% -->
+        <div class="color-swatch-item" data-level="75">
+          <div class="swatch-circle" style="background-color: rgb(88, 46, 16);"></div>
+          <div class="swatch-info">
+            <div class="swatch-title">75 % farveintensitet</div>
+            <div class="swatch-sub">0,75 % stivelse · Mørkebrun</div>
+          </div>
+        </div>
+        <!-- 50% -->
+        <div class="color-swatch-item" data-level="50">
+          <div class="swatch-circle" style="background-color: rgb(142, 85, 38);"></div>
+          <div class="swatch-info">
+            <div class="swatch-title">50 % farveintensitet</div>
+            <div class="swatch-sub">0,50 % stivelse · Mellembrun</div>
+          </div>
+        </div>
+        <!-- 25% -->
+        <div class="color-swatch-item" data-level="25">
+          <div class="swatch-circle" style="background-color: rgb(194, 146, 96);"></div>
+          <div class="swatch-info">
+            <div class="swatch-title">25 % farveintensitet</div>
+            <div class="swatch-sub">0,25 % stivelse · Lys brunlig</div>
+          </div>
+        </div>
+        <!-- 0% -->
+        <div class="color-swatch-item" data-level="0">
+          <div class="swatch-circle" style="background-color: rgba(226, 224, 210, 0.65);"></div>
+          <div class="swatch-info">
+            <div class="swatch-title">0 % farveintensitet (omslag)</div>
+            <div class="swatch-sub">0,00 % stivelse · Klar / helt nedbrudt</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Valgfri lærer/facit-visning (skjult som standard) -->
+      <div class="teacher-toggle-box">
+        <label class="toggle-row" for="toggleTeacher">
+          <span>Vis eksakte talværdier (Lærer/Facit)</span>
+          <input type="checkbox" id="toggleTeacher" />
+        </label>
+
+        <div id="teacherPanel" class="teacher-data">
+          <p><strong>Aktuel stivelse:</strong> <span id="exactStarchPct">1,00 %</span></p>
+          <div class="progress-bar-bg">
+            <div id="starchProgressBar" class="progress-bar-fill"></div>
+          </div>
+          <p style="margin-top: 0.55rem;"><strong>Tilsat amylase:</strong> <span id="exactEnzymeVol">0 µl</span></p>
+          <p><strong>Relativ temperaturaktivitet:</strong> <span id="exactTempFactor">0 %</span></p>
+          <p><strong>Enzymstatus:</strong> <span id="exactEnzymeState">Intakt</span></p>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- KORT FORSØGSVEJLEDNING TIL ELEVERNE -->
+  <section class="guide-section" aria-label="Forsøgsvejledning">
+    <div class="guide-grid">
+      <div class="guide-box">
+        <h3>Sådan udfører du et delforsøg</h3>
+        <ul>
+          <li>Tilsæt <strong>iod-iod-kalium</strong> fra drypflasken, så stivelsen kan ses.</li>
+          <li>Indstil <strong>temperatur</strong> (10–100 °C) og vælg volumen af <strong>amylase</strong> (10–100 µl).</li>
+          <li>Tryk <strong>Start</strong> på stopuret, tilsæt enzymet, og mål tiden til farven når 0 % (eller 25 %).</li>
+        </ul>
+      </div>
+      <div class="guide-box">
+        <h3>Undersøg temperaturafhængighed</h3>
+        <p>
+          Hold enzymmængden konstant (f.eks. 50 µl) og mål nedbrydningstiden ved forskellige temperaturer fra 10 °C til 80 °C. Beregn reaktionshastigheden som <em>1 / tid</em> og tegn en temperaturkurve. Hvad sker der ved 75 °C og derover?
+        </p>
+      </div>
+      <div class="guide-box">
+        <h3>Undersøg enzymkoncentration</h3>
+        <p>
+          Hold temperaturen konstant (f.eks. 45 °C) og varier tilsat amylase fra 10 µl til 100 µl. Hvordan ændrer reaktionshastigheden sig, når enzymmængden fordobles (f.eks. fra 10 µl til 20 µl eller 50 µl til 100 µl)?
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Udviklet til undervisning i Bioteknologi (stx) · Kører 100 % lokalt i din browser uden cookies, kamera, mikrofon eller nogen form for dataindsamling (GDPR-compliant).
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // =========================================================================
+      // TILSTAND (STATE) FOR SIMULERINGEN
+      // =========================================================================
+      const state = {
+        starchPct: 1.0,          // Stivelseskoncentration i % (starter på 1.00 %)
+        iodineAdded: false,      // Om iod-iod-kalium er tilsat
+        temperature: 25,         // Temperatur på varmepladen (10 - 100 °C, step 5)
+        selectedEnzymeUl: 50,    // Valgt volumen på mikropipetten (10 - 100 µl, step 10)
+        addedEnzymeUl: 0,        // Faktisk tilsat volumen amylase i kolben (µl)
+        isDenatured: false,      // Bliver true hvis temperaturen når >= 75 °C mens enzym er i kolben (eller ved opvarmning)
+        isRunning: false,        // Om stopuret / reaktionen kører
+        elapsedSeconds: 0,       // Forsøgstid i sekunder
+        speedMultiplier: 1,      // Afspilningshastighed (1x, 2x, 5x)
+        lastFrameTime: null,
+        stirAngle: 0
+      };
+
+      // =========================================================================
+      // DOM-ELEMENTER
+      // =========================================================================
+      const btnAddIodine = document.getElementById("btnAddIodine");
+      const iodineBadge = document.getElementById("iodineBadge");
+      const iodineStatusText = document.getElementById("iodineStatusText");
+      const noIodineHint = document.getElementById("noIodineHint");
+
+      const tempSlider = document.getElementById("tempSlider");
+      const tempDisplay = document.getElementById("tempDisplay");
+      const tempWarningText = document.getElementById("tempWarningText");
+
+      const enzymeSlider = document.getElementById("enzymeSlider");
+      const enzymeVolDisplay = document.getElementById("enzymeVolDisplay");
+      const btnAddEnzyme = document.getElementById("btnAddEnzyme");
+      const enzymeStatusText = document.getElementById("enzymeStatusText");
+
+      const timerDigits = document.getElementById("timerDigits");
+      const btnStartPause = document.getElementById("btnStartPause");
+      const btnReset = document.getElementById("btnReset");
+      const speedButtons = document.querySelectorAll(".speed-btn");
+
+      // SVG-elementer
+      const dropperBottleGroup = document.getElementById("dropperBottleGroup");
+      const iodineDropsLayer = document.getElementById("iodineDropsLayer");
+      const pipetteGroup = document.getElementById("pipetteGroup");
+      const svgPipetteVol = document.getElementById("svgPipetteVol");
+      const svgPlateTemp = document.getElementById("svgPlateTemp");
+      const tempKnobLine = document.getElementById("tempKnobLine");
+      const heatGlowRect = document.getElementById("heatGlowRect");
+      const flaskLiquidRect = document.getElementById("flaskLiquidRect");
+      const stirBar = document.getElementById("stirBar");
+      const vortexRing1 = document.getElementById("vortexRing1");
+      const vortexRing2 = document.getElementById("vortexRing2");
+      const steamGroup = document.getElementById("steamGroup");
+
+      // Farveskala & Lærerpanel
+      const swatchItems = document.querySelectorAll(".color-swatch-item");
+      const toggleTeacher = document.getElementById("toggleTeacher");
+      const teacherPanel = document.getElementById("teacherPanel");
+      const exactStarchPct = document.getElementById("exactStarchPct");
+      const starchProgressBar = document.getElementById("starchProgressBar");
+      const exactEnzymeVol = document.getElementById("exactEnzymeVol");
+      const exactTempFactor = document.getElementById("exactTempFactor");
+      const exactEnzymeState = document.getElementById("exactEnzymeState");
+
+      // =========================================================================
+      // ENZYMKINETISK MODEL (TEMPERATUR & ENZYMKONCENTRATION)
+      // =========================================================================
+      /**
+       * Beregner den relative enzymaktivitet (0.0 til 1.0) ud fra temperaturen:
+       * - 10 °C til 45 °C: Stiger gradvist op til 1.0 (100 %) ved 45 °C.
+       * - 45 °C til 55 °C: Konstant maksimal hastighed (1.0).
+       * - 60 °C til 70 °C: Falder kraftigt (60 °C -> 0.45, 65 °C -> 0.16, 70 °C -> 0.04).
+       * - >= 75 °C (75–100 °C): 0.0 (fuldstændig denaturering, stivelse kan ikke nedbrydes).
+       */
+      function getTemperatureActivityFactor(tempC) {
+        if (state.isDenatured || tempC >= 75) {
+          return 0;
+        }
+        if (tempC >= 45 && tempC <= 55) {
+          return 1.0;
+        }
+        if (tempC < 45) {
+          // Gradvis stigning fra 10 °C (ca. 0.14) op til 45 °C (1.00)
+          // Bruger en glat Q10-inspireret eksponentiel kurve normeret til 1.0 ved 45 °C
+          const factor = Math.pow(1.75, (tempC - 45) / 10);
+          return Math.max(0.05, Math.min(1.0, factor));
+        }
+        // Mellem 55 °C og 75 °C (dvs. 60, 65, 70 °C): kraftigt fald
+        if (tempC === 60) return 0.45;
+        if (tempC === 65) return 0.15;
+        if (tempC === 70) return 0.03;
+        return 0;
+      }
+
+      /**
+       * Beregner nedbrydningshastigheden i (% stivelse per sekund).
+       * - Direkte lineær proportionalitet med tilsat enzymvolumen (10 µl -> 1x, 20 µl -> 2x, ..., 100 µl -> 10x).
+       * - Kalibreret så 50 µl ved 45 °C nedbryder 1,00 % stivelse på ca. 25 sekunder
+       *   (dvs. 0,040 % stivelse/sek ved 50 µl og 100 % temp-aktivitet).
+       */
+      function getDegradationRatePerSecond() {
+        if (state.addedEnzymeUl <= 0 || state.starchPct <= 0) {
+          return 0;
+        }
+        const tempFactor = getTemperatureActivityFactor(state.temperature);
+        if (tempFactor <= 0) {
+          return 0;
+        }
+        // Basishastighed pr. 10 µl enzym ved optimum (45-55 °C): 0.008 %/sek
+        // Ved 50 µl giver det 5 * 0.008 = 0.040 %/sek -> 25,0 sek for 1,00 % -> 0,00 %.
+        // Ved 100 µl giver det 10 * 0.008 = 0.080 %/sek -> 12,5 sek (præcis dobbelt hastighed).
+        const enzymeUnits = state.addedEnzymeUl / 10; // 1 til 10
+        const baseRatePer10Ul = 0.008;
+        return enzymeUnits * baseRatePer10Ul * tempFactor;
+      }
+
+      // =========================================================================
+      // FARVEBEREGNING FOR STIVELSESOPLØSNINGEN
+      // =========================================================================
+      /**
+       * Returnerer CSS-farven for væsken i kolben:
+       * - Uden iod-iod-kalium: meget lys grålig, gennemsigtig.
+       * - Med iod-iod-kalium: 4 tydelige farvegrader (100%, 75%, 50%, 25%) + 0% klar/nedbrudt.
+       */
+      function getLiquidColorAndLevel() {
+        if (!state.iodineAdded) {
+          return {
+            fill: "rgba(203, 213, 225, 0.42)",
+            level: null
+          };
+        }
+
+        const s = state.starchPct;
+
+        // De 4 farvegrader + 0% omslag, med glidende overgang omkring tærsklerne
+        // så eleverne tydeligt ser de 4 trin: 1.00%, 0.75%, 0.50%, 0.25% og 0.00%
+        if (s > 0.875) {
+          // 100% farveintensitet (1,00 % stivelse) -> meget mørkebrun
+          return { fill: "rgba(38, 18, 5, 0.94)", level: 100 };
+        } else if (s > 0.625) {
+          // 75% farveintensitet (0,75 % stivelse)
+          return { fill: "rgba(88, 46, 16, 0.86)", level: 75 };
+        } else if (s > 0.375) {
+          // 50% farveintensitet (0,50 % stivelse)
+          return { fill: "rgba(142, 85, 38, 0.76)", level: 50 };
+        } else if (s > 0.05) {
+          // 25% farveintensitet (0,25 % stivelse)
+          return { fill: "rgba(194, 146, 96, 0.62)", level: 25 };
+        } else {
+          // 0% farveintensitet (stivelsen er nedbrudt)
+          return { fill: "rgba(226, 224, 210, 0.46)", level: 0 };
+        }
+      }
+
+      // =========================================================================
+      // OPDATERING AF BRUGERFLADE (UI)
+      // =========================================================================
+      function formatTime(seconds) {
+        const mins = Math.floor(seconds / 60);
+        const secs = Math.floor(seconds % 60);
+        const tenths = Math.floor((seconds * 10) % 10);
+        const mm = String(mins).padStart(2, "0");
+        const ss = String(secs).padStart(2, "0");
+        return `${mm}:${ss}.${tenths}`;
+      }
+
+      function updateUI() {
+        // 1. Iod-iod-kalium status
+        if (state.iodineAdded) {
+          iodineBadge.textContent = "Tilsat";
+          iodineBadge.className = "control-value";
+          iodineStatusText.textContent = "Indikator aktiv · Farve viser stivelsesniveau";
+          iodineStatusText.className = "status-pill active";
+          btnAddIodine.disabled = true;
+          btnAddIodine.textContent = "✓ Iod-iod-kalium er tilsat";
+          noIodineHint.style.display = "none";
+        } else {
+          iodineBadge.textContent = "Ikke tilsat";
+          iodineBadge.className = "control-value amber";
+          iodineStatusText.textContent = "Opløsning: Lys grålig, gennemsigtig";
+          iodineStatusText.className = "status-pill";
+          btnAddIodine.disabled = false;
+          btnAddIodine.textContent = "💧 Tilsæt iod-iod-kalium (drypflaske)";
+          noIodineHint.style.display = "block";
+        }
+
+        // 2. Temperatur status & varmeplade
+        tempDisplay.textContent = `${state.temperature} °C`;
+        svgPlateTemp.textContent = `${state.temperature} °C`;
+
+        // Drejeknap-rotation på varmepladen (-135 deg ved 10°C til +135 deg ved 100°C)
+        const angle = -135 + ((state.temperature - 10) / 90) * 270;
+        const rad = (angle - 90) * (Math.PI / 180);
+        tempKnobLine.setAttribute("x2", (Math.cos(rad) * 10).toFixed(1));
+        tempKnobLine.setAttribute("y2", (Math.sin(rad) * 10).toFixed(1));
+
+        // Varme-glød og damp
+        const heatRatio = (state.temperature - 10) / 90;
+        heatGlowRect.setAttribute("opacity", (0.12 + heatRatio * 0.78).toFixed(2));
+        steamGroup.setAttribute("opacity", state.temperature >= 65 ? ((state.temperature - 60) / 40).toFixed(2) : "0");
+
+        if (state.temperature >= 75) {
+          tempDisplay.className = "control-value red";
+          tempWarningText.textContent = "≥ 75 °C: Amylase denaturerer (ingen nedbrydning)";
+          tempWarningText.className = "status-pill denatured";
+        } else if (state.temperature >= 45 && state.temperature <= 55) {
+          tempDisplay.className = "control-value";
+          tempWarningText.textContent = "Temperaturoptimum (45–55 °C) · Magnetomrøring aktiv";
+          tempWarningText.className = "status-pill enzyme-added";
+        } else {
+          tempDisplay.className = "control-value";
+          tempWarningText.textContent = "Magnetomrøring aktiv · Spring på 5 °C";
+          tempWarningText.className = "status-pill";
+        }
+
+        // 3. Mikropipette & enzymstatus
+        enzymeVolDisplay.textContent = `${state.selectedEnzymeUl} µl`;
+        svgPipetteVol.textContent = state.selectedEnzymeUl;
+        btnAddEnzyme.textContent = `🧪 Tilsæt ${state.selectedEnzymeUl} µl amylase med mikropipette`;
+
+        if (state.addedEnzymeUl > 0) {
+          btnAddEnzyme.disabled = true;
+          if (state.isDenatured) {
+            enzymeStatusText.textContent = `${state.addedEnzymeUl} µl amylase tilsat (DENATURERET ved ≥ 75 °C)`;
+            enzymeStatusText.className = "status-pill denatured";
+          } else {
+            enzymeStatusText.textContent = `${state.addedEnzymeUl} µl amylase tilsat kolben`;
+            enzymeStatusText.className = "status-pill enzyme-added";
+          }
+        } else {
+          btnAddEnzyme.disabled = false;
+          enzymeStatusText.textContent = "Ingen enzym tilsat kolben endnu";
+          enzymeStatusText.className = "status-pill";
+        }
+
+        // 4. Væskefarve i kolben & markering på farveskalaen
+        const { fill, level } = getLiquidColorAndLevel();
+        flaskLiquidRect.setAttribute("fill", fill);
+
+        swatchItems.forEach((item) => {
+          const itemLevel = Number(item.getAttribute("data-level"));
+          if (state.iodineAdded && itemLevel === level) {
+            item.classList.add("matched");
+          } else {
+            item.classList.remove("matched");
+          }
+        });
+
+        // 5. Stopur & knapper
+        timerDigits.textContent = formatTime(state.elapsedSeconds);
+        btnStartPause.textContent = state.isRunning ? "⏸ Pause" : "▶ Start";
+
+        // 6. Lærer/facit-panel
+        const tempFactor = getTemperatureActivityFactor(state.temperature);
+        exactStarchPct.textContent = `${state.starchPct.toFixed(2).replace(".", ",")} %`;
+        starchProgressBar.style.width = `${(state.starchPct * 100).toFixed(1)}%`;
+        exactEnzymeVol.textContent = `${state.addedEnzymeUl} µl`;
+        exactTempFactor.textContent = `${Math.round(tempFactor * 100)} %`;
+        exactEnzymeState.textContent = state.isDenatured
+          ? "Denatureret (irreversibel inaktivering)"
+          : state.addedEnzymeUl > 0
+          ? "Aktiv i opløsning"
+          : "Ikke tilsat";
+      }
+
+      // =========================================================================
+      // INTERAKTIONER & ANIMATIONER
+      // =========================================================================
+      function triggerIodineAddition() {
+        if (state.iodineAdded) return;
+
+        // Flyt drypflasken kortvarigt over kolben og vis dråber
+        dropperBottleGroup.setAttribute("transform", "translate(255, 5) rotate(22, 48, 90)");
+        iodineDropsLayer.setAttribute("opacity", "1");
+
+        setTimeout(() => {
+          state.iodineAdded = true;
+          iodineDropsLayer.setAttribute("opacity", "0");
+          dropperBottleGroup.setAttribute("transform", "translate(55, 65)");
+          updateUI();
+        }, 420);
+      }
+
+      function triggerEnzymeAddition() {
+        if (state.addedEnzymeUl > 0) return;
+
+        // Flyt mikropipetten ned i kolbens hals
+        pipetteGroup.setAttribute("transform", "translate(260, -85)");
+
+        setTimeout(() => {
+          state.addedEnzymeUl = state.selectedEnzymeUl;
+          if (state.temperature >= 75) {
+            state.isDenatured = true;
+          }
+          // Start automatisk stopuret, hvis eleven ikke allerede har startet det
+          if (!state.isRunning) {
+            state.isRunning = true;
+            state.lastFrameTime = performance.now();
+          }
+          pipetteGroup.setAttribute("transform", "translate(465, 35)");
+          updateUI();
+        }, 420);
+      }
+
+      btnAddIodine.addEventListener("click", triggerIodineAddition);
+      dropperBottleGroup.addEventListener("click", triggerIodineAddition);
+
+      btnAddEnzyme.addEventListener("click", triggerEnzymeAddition);
+      pipetteGroup.addEventListener("click", triggerEnzymeAddition);
+
+      tempSlider.addEventListener("input", (e) => {
+        state.temperature = Number(e.target.value);
+        // Hvis enzymet allerede er tilsat og temperaturen skrues op på 75 °C eller derover, denaturerer det permanent
+        if (state.addedEnzymeUl > 0 && state.temperature >= 75) {
+          state.isDenatured = true;
+        }
+        updateUI();
+      });
+
+      enzymeSlider.addEventListener("input", (e) => {
+        state.selectedEnzymeUl = Number(e.target.value);
+        updateUI();
+      });
+
+      btnStartPause.addEventListener("click", () => {
+        state.isRunning = !state.isRunning;
+        if (state.isRunning) {
+          state.lastFrameTime = performance.now();
+        }
+        updateUI();
+      });
+
+      btnReset.addEventListener("click", () => {
+        state.starchPct = 1.0;
+        state.iodineAdded = false;
+        state.addedEnzymeUl = 0;
+        state.isDenatured = false;
+        state.isRunning = false;
+        state.elapsedSeconds = 0;
+        state.lastFrameTime = null;
+        updateUI();
+      });
+
+      speedButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          speedButtons.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          state.speedMultiplier = Number(btn.getAttribute("data-speed"));
+        });
+      });
+
+      toggleTeacher.addEventListener("change", (e) => {
+        if (e.target.checked) {
+          teacherPanel.classList.add("visible");
+        } else {
+          teacherPanel.classList.remove("visible");
+        }
+      });
+
+      // =========================================================================
+      // HOVEDLOOP (ANIMATION AF MAGNETOMRØRER & ENZYMKINETIK)
+      // =========================================================================
+      function animationLoop(now) {
+        if (!state.lastFrameTime) {
+          state.lastFrameTime = now;
+        }
+        const realDt = Math.min(0.1, (now - state.lastFrameTime) / 1000);
+        state.lastFrameTime = now;
+
+        // Magnetomrøreren roterer altid blidt på varmepladen
+        state.stirAngle = (state.stirAngle + realDt * 9.5) % (Math.PI * 2);
+        const scaleX = Math.cos(state.stirAngle);
+        stirBar.setAttribute("transform", `scale(${scaleX.toFixed(3)}, 1)`);
+
+        // Let animation af omrøringshvirvler
+        const pulse = 1 + 0.06 * Math.sin(state.stirAngle * 2);
+        vortexRing1.setAttribute("rx", (28 * pulse).toFixed(1));
+        vortexRing2.setAttribute("rx", (44 / pulse).toFixed(1));
+
+        // Opdater forsøgstid og stivelsesnedbrydning når stopuret kører
+        if (state.isRunning) {
+          const simDt = realDt * state.speedMultiplier;
+          state.elapsedSeconds += simDt;
+
+          const rate = getDegradationRatePerSecond();
+          if (rate > 0 && state.starchPct > 0) {
+            state.starchPct = Math.max(0, state.starchPct - rate * simDt);
+          }
+
+          updateUI();
+        }
+
+        requestAnimationFrame(animationLoop);
+      }
+
+      // Initialisering ved indlæsning
+      updateUI();
+      requestAnimationFrame(animationLoop);
+    })();
+  </script>
+</body>
+</html>
